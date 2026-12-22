@@ -193,7 +193,7 @@ public class Util {
     final Function<Event, Stream<JsonValue>> contents =
         event -> event == START_OBJECT ? of(getObject(parser)) : valueStream(parser);
 
-    return !parser.hasNext() ? empty() : contents.apply(parser.next());
+    return parser.hasNext() ? contents.apply(parser.next()) : empty();
   }
 
   /**

@@ -323,11 +323,10 @@ public class Transform {
                             new JsonEntry(getPath(parent, k, pathDelimiter), obj.get(k))))
                     .map(
                         entry -> transformIfStructure(entry, k, parent, transformer, pathDelimiter))
-                    .map(
-                        entry ->
-                            "".equals(k)
-                                ? copy(entry.value.asJsonObject(), b)
-                                : b.add(getKey(entry.path, k, pathDelimiter), entry.value))
+                    .map(entry ->
+                        "".equals(k)
+                            ? copy(entry.value.asJsonObject(), b)
+                            : b.add(getKey(entry.path, k, pathDelimiter), entry.value))
                     .orElse(b),
             (b1, b2) -> b1);
   }
@@ -341,11 +340,9 @@ public class Transform {
     return Optional.of(entry)
         .filter(e -> isStructure(e.value))
         .map(e -> pair(e, getPath(parentPath, getKey(e.path, key, pathDelimiter), pathDelimiter)))
-        .map(
-            pair ->
-                new JsonEntry(
-                    pair.second,
-                    transform(pair.first.value, pair.second, transformer, pathDelimiter)))
+        .map(pair ->
+            new JsonEntry(
+                pair.second, transform(pair.first.value, pair.second, transformer, pathDelimiter)))
         .orElse(entry);
   }
 
@@ -396,7 +393,7 @@ public class Transform {
     }
 
     public Optional<JsonEntry> run(final JsonEntry entry) {
-      return runNext(!match.test(entry) ? Optional.of(entry) : transform.apply(entry));
+      return runNext(match.test(entry) ? transform.apply(entry) : Optional.of(entry));
     }
 
     private Optional<JsonEntry> runNext(final Optional<JsonEntry> entry) {
